@@ -1,0 +1,4843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Resolve Aqui — Ferramentas Online Gratuitas</title>
+
+<meta name="description" content="Ferramentas online gratuitas para calcular, converter, contar, gerar e resolver tarefas do dia a dia rapidamente.">
+
+<meta name="robots" content="index, follow">
+
+<meta name="theme-color" content="#2563eb">
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#f5f7fb;
+color:#172033;
+line-height:1.5;
+}
+
+button,
+input,
+textarea,
+select{
+font:inherit;
+}
+
+button{
+cursor:pointer;
+}
+
+header{
+background:#2563eb;
+color:white;
+position:sticky;
+top:0;
+z-index:100;
+box-shadow:0 2px 10px rgba(0,0,0,.12);
+}
+
+.header{
+max-width:1150px;
+margin:auto;
+padding:16px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.logo{
+font-size:24px;
+font-weight:800;
+}
+
+.logo span{
+font-weight:400;
+}
+
+.nav{
+display:flex;
+gap:8px;
+}
+
+.nav button{
+background:transparent;
+border:0;
+color:white;
+padding:9px 12px;
+border-radius:8px;
+}
+
+.nav button:hover{
+background:rgba(255,255,255,.15);
+}
+
+.hero{
+background:white;
+padding:65px 20px 50px;
+text-align:center;
+border-bottom:1px solid #e5e7eb;
+}
+
+.hero h1{
+font-size:clamp(30px,5vw,46px);
+line-height:1.15;
+margin-bottom:14px;
+}
+
+.hero p{
+color:#667085;
+font-size:17px;
+margin-bottom:28px;
+}
+
+.search-box{
+max-width:700px;
+margin:auto;
+position:relative;
+}
+
+.search{
+width:100%;
+padding:17px 20px;
+border:2px solid #dbe1ea;
+border-radius:14px;
+outline:none;
+font-size:16px;
+background:white;
+}
+
+.search:focus{
+border-color:#2563eb;
+}
+
+.search-results{
+position:absolute;
+left:0;
+right:0;
+top:62px;
+background:white;
+border:1px solid #ddd;
+border-radius:12px;
+box-shadow:0 8px 25px rgba(0,0,0,.12);
+z-index:50;
+display:none;
+text-align:left;
+overflow:hidden;
+}
+
+.search-item{
+padding:14px 16px;
+border-bottom:1px solid #eee;
+cursor:pointer;
+}
+
+.search-item:last-child{
+border-bottom:0;
+}
+
+.search-item:hover{
+background:#f5f7fb;
+}
+
+.container{
+max-width:1150px;
+margin:auto;
+padding:40px 20px;
+}
+
+.section-title{
+font-size:27px;
+margin-bottom:20px;
+}
+
+.categories{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(150px,1fr));
+gap:12px;
+margin-bottom:45px;
+}
+
+.category{
+background:white;
+border:1px solid #e5e7eb;
+padding:20px 15px;
+border-radius:14px;
+text-align:center;
+cursor:pointer;
+transition:.2s;
+}
+
+.category:hover{
+transform:translateY(-2px);
+box-shadow:0 7px 20px rgba(0,0,0,.07);
+}
+
+.category-icon{
+font-size:28px;
+display:block;
+margin-bottom:7px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(235px,1fr));
+gap:16px;
+}
+
+.card{
+background:white;
+border:1px solid #e5e7eb;
+border-radius:15px;
+padding:20px;
+transition:.2s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 24px rgba(0,0,0,.08);
+}
+
+.card-icon{
+font-size:30px;
+margin-bottom:10px;
+}
+
+.card h3{
+font-size:17px;
+margin-bottom:7px;
+}
+
+.card p{
+font-size:14px;
+color:#667085;
+}
+
+.tool{
+display:none;
+background:white;
+border:1px solid #e5e7eb;
+border-radius:16px;
+padding:25px;
+margin-top:30px;
+box-shadow:0 5px 20px rgba(0,0,0,.04);
+}
+
+.tool.active{
+display:block;
+}
+
+.tool h2{
+font-size:27px;
+margin-bottom:8px;
+}
+
+.tool-description{
+color:#667085;
+margin-bottom:22px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(200px,1fr));
+gap:12px;
+}
+
+.field{
+margin-bottom:12px;
+}
+
+.field label{
+display:block;
+font-weight:600;
+font-size:14px;
+margin-bottom:6px;
+}
+
+.field input,
+.field select,
+.field textarea{
+width:100%;
+padding:13px;
+border:1px solid #ccd2dc;
+border-radius:9px;
+outline:none;
+background:white;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+border-color:#2563eb;
+}
+
+.primary{
+background:#2563eb;
+color:white;
+border:0;
+padding:13px 19px;
+border-radius:9px;
+font-weight:600;
+margin-top:5px;
+}
+
+.primary:hover{
+background:#1d4ed8;
+}
+
+.secondary{
+background:#eef2f7;
+color:#172033;
+border:0;
+padding:12px 17px;
+border-radius:9px;
+margin-top:5px;
+}
+
+.back{
+background:#667085;
+color:white;
+border:0;
+padding:10px 15px;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+.result{
+margin-top:20px;
+padding:18px;
+background:#eef4ff;
+border:1px solid #d7e5ff;
+border-radius:11px;
+font-size:17px;
+font-weight:600;
+display:none;
+}
+
+.result.show{
+display:block;
+}
+
+.copy-btn{
+background:#172033;
+color:white;
+border:0;
+padding:9px 13px;
+border-radius:7px;
+margin-top:10px;
+font-size:13px;
+}
+
+.tool-info{
+margin-top:30px;
+padding-top:25px;
+border-top:1px solid #eee;
+}
+
+.tool-info h3{
+margin:20px 0 8px;
+}
+
+.tool-info p{
+color:#555;
+}
+
+.faq{
+margin-top:30px;
+}
+
+.faq-item{
+background:#f8fafc;
+border:1px solid #e5e7eb;
+border-radius:10px;
+padding:15px;
+margin-bottom:10px;
+}
+
+.faq-item strong{
+display:block;
+margin-bottom:5px;
+}
+
+.ad{
+min-height:90px;
+border:1px dashed #cbd5e1;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#94a3b8;
+font-size:13px;
+margin:25px 0;
+}
+
+.page{
+display:none;
+}
+
+.page.active{
+display:block;
+}
+
+.hidden{
+display:none!important;
+}
+
+footer{
+background:#172033;
+color:white;
+margin-top:50px;
+padding:40px 20px;
+}
+
+.footer-inner{
+max-width:1150px;
+margin:auto;
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(180px,1fr));
+gap:30px;
+}
+
+footer h3{
+margin-bottom:10px;
+}
+
+footer p,
+footer button{
+color:#cbd5e1;
+}
+
+footer button{
+display:block;
+background:none;
+border:0;
+padding:5px 0;
+}
+
+footer button:hover{
+color:white;
+}
+
+.footer-bottom{
+max-width:1150px;
+margin:30px auto 0;
+padding-top:20px;
+border-top:1px solid #334155;
+text-align:center;
+color:#94a3b8;
+font-size:13px;
+}
+
+.notice{
+padding:15px;
+background:#fff8e6;
+border:1px solid #f1d48a;
+border-radius:10px;
+margin:20px 0;
+color:#684f00;
+}
+
+@media(max-width:650px){
+
+.header{
+flex-direction:column;
+align-items:stretch;
+}
+
+.logo{
+text-align:center;
+}
+
+.nav{
+justify-content:center;
+}
+
+.hero{
+padding:45px 15px;
+}
+
+.container{
+padding:30px 15px;
+}
+
+.tool{
+padding:18px;
+}
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.categories{
+grid-template-columns:
+repeat(2,1fr);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="header">
+
+<div class="logo">
+Resolve <span>Aqui</span>
+</div>
+
+<nav class="nav">
+
+<button onclick="home()">Início</button>
+
+<button onclick="showAllTools()">Ferramentas</button>
+
+<button onclick="showPage('sobre')">Sobre</button>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<section class="hero" id="homeHero">
+
+<h1>O que você precisa resolver hoje?</h1>
+
+<p>
+Ferramentas simples para resolver tudo rápido.
+</p>
+
+<div class="search-box">
+
+<input
+class="search"
+id="search"
+type="search"
+placeholder="Digite o que você procura..."
+autocomplete="off">
+
+<div
+class="search-results"
+id="searchResults">
+</div>
+
+</div>
+
+</section>
+
+
+<main class="container">
+
+
+<div class="ad">
+Espaço reservado para publicidade
+</div>
+
+
+<section id="homeContent">
+
+<h2 class="section-title">
+Escolha uma categoria
+</h2>
+
+<div class="categories">
+
+<div class="category"
+onclick="filterCategory('calculadoras')">
+
+<span class="category-icon">🧮</span>
+
+Calculadoras
+
+</div>
+
+<div class="category"
+onclick="filterCategory('financas')">
+
+<span class="category-icon">💰</span>
+
+Finanças
+
+</div>
+
+<div class="category"
+onclick="filterCategory('conversores')">
+
+<span class="category-icon">🔄</span>
+
+Conversores
+
+</div>
+
+<div class="category"
+onclick="filterCategory('datas')">
+
+<span class="category-icon">📅</span>
+
+Datas e tempo
+
+</div>
+
+<div class="category"
+onclick="filterCategory('texto')">
+
+<span class="category-icon">📝</span>
+
+Texto
+
+</div>
+
+<div class="category"
+onclick="filterCategory('imagens')">
+
+<span class="category-icon">🖼️</span>
+
+Imagens
+
+</div>
+
+<div class="category"
+onclick="filterCategory('tecnologia')">
+
+<span class="category-icon">💻</span>
+
+Tecnologia
+
+</div>
+
+</div>
+
+
+<h2 class="section-title">
+Ferramentas populares
+</h2>
+
+
+<div class="cards" id="toolCards">
+
+
+<div class="card"
+data-category="calculadoras"
+data-search="porcentagem percentual calculadora"
+onclick="openTool('porcentagem')">
+
+<div class="card-icon">🧮</div>
+
+<h3>Calculadora de Porcentagem</h3>
+
+<p>Calcule porcentagens rapidamente.</p>
+
+</div>
+
+
+<div class="card"
+data-category="calculadoras"
+data-search="imc peso altura"
+onclick="openTool('imc')">
+
+<div class="card-icon">⚖️</div>
+
+<h3>Calculadora de IMC</h3>
+
+<p>Calcule seu índice de massa corporal.</p>
+
+</div>
+
+
+<div class="card"
+data-category="datas"
+data-search="idade nascimento anos"
+onclick="openTool('idade')">
+
+<div class="card-icon">📅</div>
+
+<h3>Calculadora de Idade</h3>
+
+<p>Descubra sua idade exata.</p>
+
+</div>
+
+
+<div class="card"
+data-category="financas"
+data-search="juros simples dinheiro"
+onclick="openTool('juros')">
+
+<div class="card-icon">💰</div>
+
+<h3>Juros Simples</h3>
+
+<p>Calcule juros e valor final.</p>
+
+</div>
+
+
+<div class="card"
+data-category="texto"
+data-search="palavras caracteres texto"
+onclick="openTool('palavras')">
+
+<div class="card-icon">📝</div>
+
+<h3>Contador de Palavras</h3>
+
+<p>Conte palavras, caracteres e linhas.</p>
+
+</div>
+
+
+<div class="card"
+data-category="calculadoras"
+data-search="regra de tres proporcionalidade"
+onclick="openTool('regra3')">
+
+<div class="card-icon">📐</div>
+
+<h3>Regra de Três</h3>
+
+<p>Resolva proporções rapidamente.</p>
+
+</div>
+
+
+<div class="card"
+data-category="calculadoras"
+data-search="desconto promoção preço"
+onclick="openTool('desconto')">
+
+<div class="card-icon">🏷️</div>
+
+<h3>Calculadora de Desconto</h3>
+
+<p>Descubra o preço com desconto.</p>
+
+</div>
+
+
+<div class="card"
+data-category="calculadoras"
+data-search="aumento percentual preço"
+onclick="openTool('aumento')">
+
+<div class="card-icon">📈</div>
+
+<h3>Aumento Percentual</h3>
+
+<p>Calcule aumentos de valores.</p>
+
+</div>
+
+
+<div class="card"
+data-category="texto"
+data-search="caracteres texto contador"
+onclick="openTool('caracteres')">
+
+<div class="card-icon">🔤</div>
+
+<h3>Contador de Caracteres</h3>
+
+<p>Conte todos os caracteres de um texto.</p>
+
+</div>
+
+
+<div class="card"
+data-category="texto"
+data-search="maiuscula minuscula texto"
+onclick="openTool('maiusculas')">
+
+<div class="card-icon">🔠</div>
+
+<h3>Maiúsculas e Minúsculas</h3>
+
+<p>Transforme seu texto facilmente.</p>
+
+</div>
+
+
+<div class="card"
+data-category="texto"
+data-search="espacos duplicados limpar texto"
+onclick="openTool('espacos')">
+
+<div class="card-icon">🧹</div>
+
+<h3>Remover Espaços Extras</h3>
+
+<p>Limpe espaços duplicados do texto.</p>
+
+</div>
+
+
+<div class="card"
+data-category="tecnologia"
+data-search="senha password segurança"
+onclick="openTool('senha')">
+
+<div class="card-icon">🔐</div>
+
+<h3>Gerador de Senhas</h3>
+
+<p>Gere senhas aleatórias.</p>
+
+</div>
+
+
+<div class="card"
+data-category="datas"
+data-search="dias data diferença"
+onclick="openTool('dias')">
+
+<div class="card-icon">📆</div>
+
+<h3>Dias Entre Datas</h3>
+
+<p>Calcule a diferença entre duas datas.</p>
+
+</div>
+
+
+<div class="card"
+data-category="datas"
+data-search="contador dias restante data"
+onclick="openTool('contadorDias')">
+
+<div class="card-icon">⏳</div>
+
+<h3>Contador de Dias</h3>
+
+<p>Veja quantos dias faltam para uma data.</p>
+
+</div>
+
+
+<div class="card"
+data-category="datas"
+data-search="cronometro tempo"
+onclick="openTool('cronometro')">
+
+<div class="card-icon">⏱️</div>
+
+<h3>Cronômetro</h3>
+
+<p>Controle o tempo facilmente.</p>
+
+</div>
+
+
+<div class="card"
+data-category="datas"
+data-search="temporizador timer contagem"
+onclick="openTool('timer')">
+
+<div class="card-icon">⏲️</div>
+
+<h3>Temporizador</h3>
+
+<p>Configure uma contagem regressiva.</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!--
+A PARTIR DAQUI
+VÃO ENTRAR AS FERRAMENTAS.
+-->
+<!-- =========================
+     PARTE 2/5
+     CALCULADORAS
+========================= -->
+
+
+<!-- CALCULADORA DE PORCENTAGEM -->
+
+<section class="tool" id="porcentagem">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Calculadora de Porcentagem</h2>
+
+<p class="tool-description">
+Calcule porcentagens de forma rápida e gratuita.
+Descubra porcentagens, descontos e aumentos.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Valor</label>
+<input type="number" id="pctValor" placeholder="Ex.: 200">
+</div>
+
+<div class="field">
+<label>Porcentagem</label>
+<input type="number" id="pctNumero" placeholder="Ex.: 25">
+</div>
+
+</div>
+
+<button class="primary" onclick="calcPorcentagem()">
+Calcular
+</button>
+
+<button class="secondary" onclick="limparTool('porcentagem')">
+Limpar
+</button>
+
+<div class="result" id="pctResultado"></div>
+
+<div class="tool-info">
+
+<h3>Como calcular porcentagem?</h3>
+
+<p>
+Para descobrir uma porcentagem de um valor,
+multiplique o valor pela porcentagem e divida o resultado por 100.
+</p>
+
+<h3>Exemplo</h3>
+
+<p>
+25% de 200 = 50.
+</p>
+
+<h3>Fórmula</h3>
+
+<p>
+Valor × porcentagem ÷ 100
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- IMC -->
+
+<section class="tool" id="imc">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Calculadora de IMC</h2>
+
+<p class="tool-description">
+Calcule seu Índice de Massa Corporal usando peso e altura.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+
+<label>Peso em kg</label>
+
+<input
+type="number"
+id="imcPeso"
+placeholder="Ex.: 70">
+
+</div>
+
+<div class="field">
+
+<label>Altura em metros</label>
+
+<input
+type="number"
+id="imcAltura"
+placeholder="Ex.: 1.75"
+step="0.01">
+
+</div>
+
+</div>
+
+<button class="primary" onclick="calcIMC()">
+Calcular IMC
+</button>
+
+<button class="secondary" onclick="limparTool('imc')">
+Limpar
+</button>
+
+<div class="result" id="imcResultado"></div>
+
+<div class="tool-info">
+
+<h3>Como funciona?</h3>
+
+<p>
+O IMC é calculado dividindo o peso pela altura ao quadrado.
+</p>
+
+<h3>Fórmula</h3>
+
+<p>
+IMC = peso ÷ (altura × altura)
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- IDADE -->
+
+<section class="tool" id="idade">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Calculadora de Idade</h2>
+
+<p class="tool-description">
+Descubra quantos anos você tem a partir da sua data de nascimento.
+</p>
+
+<div class="field">
+
+<label>Data de nascimento</label>
+
+<input
+type="date"
+id="idadeNascimento">
+
+</div>
+
+<button class="primary" onclick="calcIdade()">
+Calcular idade
+</button>
+
+<button class="secondary" onclick="limparTool('idade')">
+Limpar
+</button>
+
+<div class="result" id="idadeResultado"></div>
+
+</section>
+
+
+
+<!-- JUROS SIMPLES -->
+
+<section class="tool" id="juros">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Calculadora de Juros Simples</h2>
+
+<p class="tool-description">
+Calcule os juros e o valor final de um investimento ou dívida.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+
+<label>Capital inicial</label>
+
+<input
+type="number"
+id="jurosCapital"
+placeholder="Ex.: 1000">
+
+</div>
+
+<div class="field">
+
+<label>Taxa (%)</label>
+
+<input
+type="number"
+id="jurosTaxa"
+placeholder="Ex.: 2">
+
+</div>
+
+<div class="field">
+
+<label>Tempo</label>
+
+<input
+type="number"
+id="jurosTempo"
+placeholder="Ex.: 12">
+
+</div>
+
+</div>
+
+<button class="primary" onclick="calcJuros()">
+Calcular
+</button>
+
+<button class="secondary" onclick="limparTool('juros')">
+Limpar
+</button>
+
+<div class="result" id="jurosResultado"></div>
+
+<div class="tool-info">
+
+<h3>Fórmula</h3>
+
+<p>
+J = C × i × t
+</p>
+
+<p>
+Onde C é o capital, i é a taxa e t é o tempo.
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- REGRA DE TRÊS -->
+
+<section class="tool" id="regra3">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Calculadora de Regra de Três</h2>
+
+<p class="tool-description">
+Resolva problemas de proporcionalidade de maneira rápida.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+
+<label>Valor A</label>
+
+<input
+type="number"
+id="regraA"
+placeholder="Ex.: 2">
+
+</div>
+
+<div class="field">
+
+<label>Valor B</label>
+
+<input
+type="number"
+id="regraB"
+placeholder="Ex.: 10">
+
+</div>
+
+<div class="field">
+
+<label>Valor C</label>
+
+<input
+type="number"
+id="regraC"
+placeholder="Ex.: 5">
+
+</div>
+
+</div>
+
+<button class="primary" onclick="calcRegra3()">
+Calcular
+</button>
+
+<button class="secondary" onclick="limparTool('regra3')">
+Limpar
+</button>
+
+<div class="result" id="regraResultado"></div>
+
+<div class="tool-info">
+
+<h3>Como funciona?</h3>
+
+<p>
+Se A está para B assim como C está para X,
+então X = B × C ÷ A.
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- DESCONTO -->
+
+<section class="tool" id="desconto">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Calculadora de Desconto</h2>
+
+<p class="tool-description">
+Descubra quanto você economiza e qual será o preço final.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+
+<label>Preço original</label>
+
+<input
+type="number"
+id="descValor"
+placeholder="Ex.: 200">
+
+</div>
+
+<div class="field">
+
+<label>Desconto (%)</label>
+
+<input
+type="number"
+id="descPercent"
+placeholder="Ex.: 20">
+
+</div>
+
+</div>
+
+<button class="primary" onclick="calcDesconto()">
+Calcular desconto
+</button>
+
+<button class="secondary" onclick="limparTool('desconto')">
+Limpar
+</button>
+
+<div class="result" id="descResultado"></div>
+
+</section>
+
+
+
+<!-- AUMENTO -->
+
+<section class="tool" id="aumento">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Calculadora de Aumento Percentual</h2>
+
+<p class="tool-description">
+Calcule o valor final depois de aplicar um aumento percentual.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+
+<label>Valor original</label>
+
+<input
+type="number"
+id="aumValor"
+placeholder="Ex.: 100">
+
+</div>
+
+<div class="field">
+
+<label>Aumento (%)</label>
+
+<input
+type="number"
+id="aumPercent"
+placeholder="Ex.: 10">
+
+</div>
+
+</div>
+
+<button class="primary" onclick="calcAumento()">
+Calcular aumento
+</button>
+
+<button class="secondary" onclick="limparTool('aumento')">
+Limpar
+</button>
+
+<div class="result" id="aumResultado"></div>
+
+</section>
+
+
+
+<script>
+
+/* PORCENTAGEM */
+
+function calcPorcentagem(){
+
+let valor =
+parseFloat(
+document.getElementById("pctValor").value
+);
+
+let porcentagem =
+parseFloat(
+document.getElementById("pctNumero").value
+);
+
+if(
+isNaN(valor) ||
+isNaN(porcentagem)
+){
+
+mostrarResultado(
+"pctResultado",
+"Digite valores válidos."
+);
+
+return;
+
+}
+
+let resultado =
+valor * porcentagem / 100;
+
+mostrarResultado(
+"pctResultado",
+porcentagem +
+"% de " +
+formatar(valor) +
+" = " +
+formatar(resultado)
+);
+
+}
+
+
+
+/* IMC */
+
+function calcIMC(){
+
+let peso =
+parseFloat(
+document.getElementById("imcPeso").value
+);
+
+let altura =
+parseFloat(
+document.getElementById("imcAltura").value
+);
+
+if(
+isNaN(peso) ||
+isNaN(altura) ||
+altura <= 0
+){
+
+mostrarResultado(
+"imcResultado",
+"Digite peso e altura válidos."
+);
+
+return;
+
+}
+
+let imc =
+peso / (altura * altura);
+
+let classificacao;
+
+if(imc < 18.5){
+
+classificacao =
+"Abaixo do peso";
+
+}else if(imc < 25){
+
+classificacao =
+"Peso normal";
+
+}else if(imc < 30){
+
+classificacao =
+"Sobrepeso";
+
+}else{
+
+classificacao =
+"Obesidade";
+
+}
+
+mostrarResultado(
+<!-- =========================
+     PARTE 3/5
+     CONVERSORES + DATAS + TEXTO
+========================= -->
+
+
+<!-- CONVERSOR DE PESO -->
+
+<section class="tool" id="peso">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Conversor de Peso</h2>
+
+<p class="tool-description">
+Converta valores entre quilogramas, gramas, libras e toneladas.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Valor</label>
+<input type="number" id="pesoValor" placeholder="Ex.: 10">
+</div>
+
+<div class="field">
+<label>De</label>
+<select id="pesoDe">
+<option value="kg">Quilograma (kg)</option>
+<option value="g">Grama (g)</option>
+<option value="lb">Libra (lb)</option>
+<option value="t">Tonelada (t)</option>
+</select>
+</div>
+
+<div class="field">
+<label>Para</label>
+<select id="pesoPara">
+<option value="kg">Quilograma (kg)</option>
+<option value="g">Grama (g)</option>
+<option value="lb">Libra (lb)</option>
+<option value="t">Tonelada (t)</option>
+</select>
+</div>
+
+</div>
+
+<button class="primary" onclick="converterPeso()">Converter</button>
+
+<div class="result" id="pesoResultado"></div>
+
+</section>
+
+
+
+<!-- COMPRIMENTO -->
+
+<section class="tool" id="comprimento">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Conversor de Comprimento</h2>
+
+<p class="tool-description">
+Converta metros, quilômetros, centímetros, milímetros, pés e polegadas.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Valor</label>
+<input type="number" id="compValor" placeholder="Ex.: 10">
+</div>
+
+<div class="field">
+<label>De</label>
+<select id="compDe">
+<option value="m">Metro</option>
+<option value="km">Quilômetro</option>
+<option value="cm">Centímetro</option>
+<option value="mm">Milímetro</option>
+<option value="ft">Pé</option>
+<option value="in">Polegada</option>
+</select>
+</div>
+
+<div class="field">
+<label>Para</label>
+<select id="compPara">
+<option value="m">Metro</option>
+<option value="km">Quilômetro</option>
+<option value="cm">Centímetro</option>
+<option value="mm">Milímetro</option>
+<option value="ft">Pé</option>
+<option value="in">Polegada</option>
+</select>
+</div>
+
+</div>
+
+<button class="primary" onclick="converterComprimento()">Converter</button>
+
+<div class="result" id="compResultado"></div>
+
+</section>
+
+
+
+<!-- TEMPERATURA -->
+
+<section class="tool" id="temperatura">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Conversor de Temperatura</h2>
+
+<p class="tool-description">
+Converta entre Celsius, Fahrenheit e Kelvin.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Temperatura</label>
+<input type="number" id="tempValor" placeholder="Ex.: 25">
+</div>
+
+<div class="field">
+<label>De</label>
+<select id="tempDe">
+<option value="c">Celsius</option>
+<option value="f">Fahrenheit</option>
+<option value="k">Kelvin</option>
+</select>
+</div>
+
+<div class="field">
+<label>Para</label>
+<select id="tempPara">
+<option value="c">Celsius</option>
+<option value="f">Fahrenheit</option>
+<option value="k">Kelvin</option>
+</select>
+</div>
+
+</div>
+
+<button class="primary" onclick="converterTemperatura()">Converter</button>
+
+<div class="result" id="tempResultado"></div>
+
+</section>
+
+
+
+<!-- VOLUME -->
+
+<section class="tool" id="volume">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Conversor de Volume</h2>
+
+<p class="tool-description">
+Converta litros, mililitros, metros cúbicos e galões.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Valor</label>
+<input type="number" id="volValor" placeholder="Ex.: 5">
+</div>
+
+<div class="field">
+<label>De</label>
+<select id="volDe">
+<option value="l">Litro</option>
+<option value="ml">Mililitro</option>
+<option value="m3">Metro cúbico</option>
+<option value="gal">Galão</option>
+</select>
+</div>
+
+<div class="field">
+<label>Para</label>
+<select id="volPara">
+<option value="l">Litro</option>
+<option value="ml">Mililitro</option>
+<option value="m3">Metro cúbico</option>
+<option value="gal">Galão</option>
+</select>
+</div>
+
+</div>
+
+<button class="primary" onclick="converterVolume()">Converter</button>
+
+<div class="result" id="volResultado"></div>
+
+</section>
+
+
+
+<!-- ÁREA -->
+
+<section class="tool" id="area">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Conversor de Área</h2>
+
+<p class="tool-description">
+Converta metros quadrados, quilômetros quadrados, hectares e outras unidades.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Valor</label>
+<input type="number" id="areaValor" placeholder="Ex.: 100">
+</div>
+
+<div class="field">
+<label>De</label>
+<select id="areaDe">
+<option value="m2">m²</option>
+<option value="km2">km²</option>
+<option value="cm2">cm²</option>
+<option value="ha">Hectare</option>
+</select>
+</div>
+
+<div class="field">
+<label>Para</label>
+<select id="areaPara">
+<option value="m2">m²</option>
+<option value="km2">km²</option>
+<option value="cm2">cm²</option>
+<option value="ha">Hectare</option>
+</select>
+</div>
+
+</div>
+
+<button class="primary" onclick="converterArea()">Converter</button>
+
+<div class="result" id="areaResultado"></div>
+
+</section>
+
+
+
+<!-- VELOCIDADE -->
+
+<section class="tool" id="velocidade">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Conversor de Velocidade</h2>
+
+<p class="tool-description">
+Converta km/h, m/s e mph.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Valor</label>
+<input type="number" id="velValor" placeholder="Ex.: 100">
+</div>
+
+<div class="field">
+<label>De</label>
+<select id="velDe">
+<option value="kmh">km/h</option>
+<option value="ms">m/s</option>
+<option value="mph">mph</option>
+</select>
+</div>
+
+<div class="field">
+<label>Para</label>
+<select id="velPara">
+<option value="kmh">km/h</option>
+<option value="ms">m/s</option>
+<option value="mph">mph</option>
+</select>
+</div>
+
+</div>
+
+<button class="primary" onclick="converterVelocidade()">Converter</button>
+
+<div class="result" id="velResultado"></div>
+
+</section>
+
+
+
+<!-- ARMAZENAMENTO -->
+
+<section class="tool" id="armazenamento">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Conversor de Armazenamento</h2>
+
+<p class="tool-description">
+Converta bytes, KB, MB, GB e TB.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Valor</label>
+<input type="number" id="armaValor" placeholder="Ex.: 1">
+</div>
+
+<div class="field">
+<label>De</label>
+<select id="armaDe">
+<option value="B">Bytes</option>
+<option value="KB">KB</option>
+<option value="MB">MB</option>
+<option value="GB">GB</option>
+<option value="TB">TB</option>
+</select>
+</div>
+
+<div class="field">
+<label>Para</label>
+<select id="armaPara">
+<option value="B">Bytes</option>
+<option value="KB">KB</option>
+<option value="MB">MB</option>
+<option value="GB">GB</option>
+<option value="TB">TB</option>
+</select>
+</div>
+
+</div>
+
+<button class="primary" onclick="converterArmazenamento()">Converter</button>
+
+<div class="result" id="armaResultado"></div>
+
+</section>
+
+
+
+<!-- DIAS ENTRE DATAS -->
+
+<section class="tool" id="dias">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Dias Entre Datas</h2>
+
+<p class="tool-description">
+Descubra quantos dias existem entre duas datas.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Data inicial</label>
+<input type="date" id="dataInicial">
+</div>
+
+<div class="field">
+<label>Data final</label>
+<input type="date" id="dataFinal">
+</div>
+
+</div>
+
+<button class="primary" onclick="calcularDias()">Calcular</button>
+
+<div class="result" id="diasResultado"></div>
+
+</section>
+
+
+
+<!-- CONTADOR DE DIAS -->
+
+<section class="tool" id="contadorDias">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Contador de Dias</h2>
+
+<p class="tool-description">
+Descubra quantos dias faltam para uma determinada data.
+</p>
+
+<div class="field">
+
+<label>Data desejada</label>
+
+<input type="date" id="dataFutura">
+
+</div>
+
+<button class="primary" onclick="contadorDeDias()">Contar dias</button>
+
+<div class="result" id="contadorDiasResultado"></div>
+
+</section>
+
+
+
+<!-- CONTADOR DE CARACTERES -->
+
+<section class="tool" id="caracteres">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Contador de Caracteres</h2>
+
+<p class="tool-description">
+Conte os caracteres do seu texto.
+</p>
+
+<div class="field">
+
+<textarea
+id="textoCaracteres"
+rows="9"
+placeholder="Digite ou cole seu texto aqui..."></textarea>
+
+</div>
+
+<button class="primary" onclick="contarCaracteres()">
+Contar caracteres
+</button>
+
+<div class="result" id="caracteresResultado"></div>
+
+</section>
+
+
+
+<!-- MAIÚSCULAS E MINÚSCULAS -->
+
+<section class="tool" id="maiusculas">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Conversor de Maiúsculas e Minúsculas</h2>
+
+<p class="tool-description">
+Transforme seu texto em letras maiúsculas ou minúsculas.
+</p>
+
+<div class="field">
+
+<textarea
+id="textoMaiusculas"
+rows="8"
+placeholder="Digite seu texto..."></textarea>
+
+</div>
+
+<button class="primary" onclick="textoMaiusculo()">
+MAIÚSCULAS
+</button>
+
+<button class="secondary" onclick="textoMinusculo()">
+minúsculas
+</button>
+
+<div class="result" id="maiusculasResultado"></div>
+
+</section>
+
+
+
+<!-- REMOVER ESPAÇOS -->
+
+<section class="tool" id="espacos">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Removedor de Espaços Extras</h2>
+
+<p class="tool-description">
+Remova espaços duplicados e organize seu texto.
+</p>
+
+<div class="field">
+
+<textarea
+id="textoEspacos"
+rows="8"
+placeholder="Cole seu texto aqui..."></textarea>
+
+</div>
+
+<button class="primary" onclick="removerEspacos()">
+Remover espaços
+</button>
+
+<div class="result" id="espacosResultado"></div>
+
+</section>
+
+
+
+<!-- GERADOR DE SENHA -->
+
+<section class="tool" id="senha">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Gerador de Senhas</h2>
+
+<p class="tool-description">
+Crie uma senha aleatória para aumentar a segurança das suas contas.
+</p>
+
+<div class="field">
+
+<label>Tamanho da senha</label>
+
+<input
+type="number"
+id="senhaTamanho"
+value="16"
+min="4"
+max="100">
+
+</div>
+
+<button class="primary" onclick="gerarSenha()">
+Gerar senha
+</button>
+
+<div class="result" id="senhaResultado"></div>
+
+</section>
+
+
+
+<script>
+
+/* CONVERSOR DE PESO */
+
+function converterPeso(){
+
+let valor=parseFloat(
+document.getElementById("pesoValor").value
+);
+
+let de=document.getElementById("pesoDe").value;
+let para=document.getElementById("pesoPara").value;
+
+if(isNaN(valor)){
+mostrarResultado("pesoResultado","Digite um valor válido.");
+return;
+}
+
+let unidades={
+kg:1,
+g:0.001,
+lb:0.45359237,
+t:1000
+};
+
+let resultado=valor*unidades[de]/unidades[para];
+
+mostrarResultado(
+"pesoResultado",
+formatar(resultado)+" "+para
+);
+
+}
+
+
+
+/* COMPRIMENTO */
+
+function converterComprimento(){
+
+let valor=parseFloat(
+document.getElementById("compValor").value
+);
+
+let de=document.getElementById("compDe").value;
+let para=document.getElementById("compPara").value;
+
+if(isNaN(valor)){
+mostrarResultado("compResultado","Digite um valor válido.");
+return;
+}
+
+let unidades={
+m:1,
+km:1000,
+cm:0.01,
+mm:0.001,
+ft:0.3048,
+in:0.0254
+};
+
+let resultado=valor*unidades[de]/unidades[para];
+
+mostrarResultado(
+"compResultado",
+formatar(resultado)+" "+para
+);
+
+}
+
+
+
+/* TEMPERATURA */
+
+function converterTemperatura(){
+
+let valor=parseFloat(
+document.getElementById("tempValor").value
+);
+
+let de=document.getElementById("tempDe").value;
+let para=document.getElementById("tempPara").value;
+
+if(isNaN(valor)){
+mostrarResultado("tempResultado","Digite um valor válido.");
+return;
+}
+
+let celsius;
+
+if(de==="c"){
+celsius=valor;
+}
+
+else if(de==="f"){
+celsius=(valor-32)*5/9;
+}
+
+else{
+celsius=valor-273.15;
+}
+
+let resultado;
+
+if(para==="c"){
+resultado=celsius;
+}
+
+else if(para==="f"){
+resultado=celsius*9/5+32;
+}
+
+else{
+resultado=celsius+273.15;
+}
+
+mostrarResultado(
+"tempResultado",
+formatar(resultado)+" °"+para.toUpperCase()
+);
+
+}
+
+
+
+/* VOLUME */
+
+function converterVolume(){
+
+let valor=parseFloat(
+document.getElementById("volValor").value
+);
+
+let de=document.getElementById("volDe").value;
+let para=document.getElementById("volPara").value;
+
+if(isNaN(valor)){
+mostrarResultado("volResultado","Digite um valor válido.");
+return;
+}
+
+let unidades={
+l:1,
+ml:0.001,
+m3:1000,
+gal:3.785411784
+};
+
+let resultado=valor*unidades[de]/unidades[para];
+
+mostrarResultado(
+"volResultado",
+formatar(resultado)+" "+para
+);
+
+}
+
+
+
+/* ÁREA */
+
+function converterArea(){
+
+let valor=parseFloat(
+document.getElementById("areaValor").value
+);
+
+let de=document.getElementById("areaDe").value;
+let para=document.getElementById("areaPara").value;
+
+if(isNaN(valor)){
+mostrarResultado("areaResultado","Digite um valor válido.");
+return;
+}
+
+let unidades={
+m2:1,
+km2:1000000,
+cm2:0.0001,
+ha:10000
+};
+
+let resultado=valor*unidades[de]/unidades[para];
+
+mostrarResultado(
+"areaResultado",
+formatar(resultado)+" "+para
+);
+
+}
+
+
+
+/* VELOCIDADE */
+
+function converterVelocidade(){
+
+let valor=parseFloat(
+document.getElementById("velValor").value
+);
+
+let de=document.getElementById("velDe").value;
+let para=document.getElementById("velPara").value;
+
+if(isNaN(valor)){
+mostrarResultado("velResultado","Digite um valor válido.");
+return;
+}
+
+let unidades={
+kmh:1,
+ms:3.6,
+mph:1.609344
+};
+
+let resultado=valor*unidades[de]/unidades[para];
+
+mostrarResultado(
+"velResultado",
+formatar(resultado)+" "+para
+);
+
+}
+
+
+
+/* ARMAZENAMENTO */
+
+function converterArmazenamento(){
+
+let valor=parseFloat(
+document.getElementById("armaValor").value
+);
+
+let de=document.getElementById("armaDe").value;
+let para=document.getElementById("armaPara").value;
+
+if(isNaN(valor)){
+mostrarResultado("armaResultado","Digite um valor válido.");
+return;
+}
+
+let unidades={
+B:1,
+KB:1024,
+MB:1024*1024,
+GB:1024*1024*1024,
+TB:1024*1024*1024*1024
+};
+
+let resultado=valor*unidades[de]/unidades[para];
+
+mostrarResultado(
+"armaResultado",
+formatar(resultado)+" "+para
+);
+
+}
+
+
+
+/* DIAS ENTRE DATAS */
+
+function calcularDias(){
+
+let inicio=document.getElementById("dataInicial").value;
+let fim=document.getElementById("dataFinal").value;
+
+if(!inicio || !fim){
+
+mostrarResultado(
+"diasResultado",
+"Informe as duas datas."
+);
+
+return;
+
+}
+
+let d1=new Date(inicio+"T00:00:00");
+let d2=new Date(fim+"T00:00:00");
+
+let diferenca=Math.abs(d2-d1);
+
+let dias=Math.round(
+diferenca/(1000*60*60*24)
+);
+
+mostrarResultado(
+"diasResultado",
+"Existem "+dias+" dias entre as datas."
+);
+
+}
+
+
+
+/* CONTADOR DE DIAS */
+
+function contadorDeDias(){
+
+let valor=document.getElementById(
+"dataFutura"
+).value;
+
+if(!valor){
+
+mostrarResultado(
+"contadorDiasResultado",
+"Escolha uma data."
+);
+
+return;
+
+}
+
+let hoje=new Date();
+
+let futuro=new Date(
+valor+"T00:00:00"
+);
+
+let diferenca=futuro-hoje;
+
+let dias=Math.ceil(
+diferenca/(1000*60*60*24)
+);
+
+if(dias<0){
+
+mostrarResultado(
+"contadorDiasResultado",
+"Essa data já passou."
+);
+
+return;
+
+}
+
+mostrarResultado(
+"contadorDiasResultado",
+"Faltam aproximadamente "+dias+" dias."
+);
+
+}
+
+
+
+/* CARACTERES */
+
+function contarCaracteres(){
+
+let texto=document.getElementById(
+"textoCaracteres"
+).value;
+
+mostrarResultado(
+"caracteresResultado",
+"Caracteres com espaços: "+
+texto.length+
+"<br><br>"+
+"Caracteres sem espaços: "+
+texto.replace(/\s/g,"").length
+);
+
+}
+
+
+
+/* MAIÚSCULAS */
+
+function textoMaiusculo(){
+
+let texto=document.getElementById(
+"textoMaiusculas"
+).value;
+
+mostrarResultado(
+"maiusculasResultado",
+texto.toUpperCase()
+);
+
+}
+
+
+
+/* MINÚSCULAS */
+
+function textoMinusculo(){
+
+let texto=document.getElementById(
+"textoMaiusculas"
+).value;
+
+mostrarResultado(
+"maiusculasResultado",
+texto.toLowerCase()
+);
+
+}
+
+
+
+/* ESPAÇOS */
+
+function removerEspacos(){
+
+let texto=document.getElementById(
+"textoEspacos"
+).value;
+
+let resultado=texto
+.replace(/[ \t]+/g," ")
+.replace(/ *\n */g,"\n")
+.trim();
+
+mostrarResultado(
+"espacosResultado",
+resultado
+);
+
+}
+
+
+
+/* SENHA */
+
+function gerarSenha(){
+
+let tamanho=parseInt(
+document.getElementById(
+"senhaTamanho"
+).value
+);
+
+if(isNaN(tamanho) || tamanho<4){
+
+tamanho=16;
+
+}
+
+if(tamanho>100){
+
+tamanho=100;
+
+}
+
+let caracteres=
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ"+
+"abcdefghijklmnopqrstuvwxyz"+
+"0123456789"+
+"!@#$%&*_-+=";
+
+let senha="";
+
+if(window.crypto && crypto.getRandomValues){
+
+let valores=new Uint32Array(tamanho);
+
+crypto.getRandomValues(valores);
+
+for(let i=0;i<tamanho;i++){
+
+senha+=caracteres[
+valores[i]%caracteres.length
+];
+
+}
+
+}else{
+
+for(let i=0;i<tamanho;i++){
+
+senha+=caracteres[
+Math.floor(
+Math.random()*caracteres.length
+)
+];
+
+}
+
+}
+
+mostrarResultado(
+"senhaResultado",
+senha
+);
+
+}
+
+</script>
+<!-- =========================
+     PARTE 4/5
+     FINANÇAS + TEMPO + EXTRAS
+========================= -->
+
+
+<!-- JUROS COMPOSTOS -->
+
+<section class="tool" id="jurosCompostos">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Calculadora de Juros Compostos</h2>
+
+<p class="tool-description">
+Calcule o crescimento de um valor usando juros compostos.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Valor inicial</label>
+<input type="number" id="jcCapital" placeholder="Ex.: 1000">
+</div>
+
+<div class="field">
+<label>Taxa por período (%)</label>
+<input type="number" id="jcTaxa" placeholder="Ex.: 1">
+</div>
+
+<div class="field">
+<label>Número de períodos</label>
+<input type="number" id="jcTempo" placeholder="Ex.: 12">
+</div>
+
+</div>
+
+<button class="primary" onclick="calcJurosCompostos()">
+Calcular
+</button>
+
+<div class="result" id="jcResultado"></div>
+
+</section>
+
+
+
+<!-- PARCELAS -->
+
+<section class="tool" id="parcelas">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Calculadora de Parcelas</h2>
+
+<p class="tool-description">
+Calcule o valor aproximado das parcelas de uma compra.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Valor da compra</label>
+<input type="number" id="parValor" placeholder="Ex.: 1200">
+</div>
+
+<div class="field">
+<label>Número de parcelas</label>
+<input type="number" id="parQtd" placeholder="Ex.: 12">
+</div>
+
+<div class="field">
+<label>Juros por mês (%)</label>
+<input type="number" id="parTaxa" placeholder="Ex.: 2">
+</div>
+
+</div>
+
+<button class="primary" onclick="calcParcelas()">
+Calcular
+</button>
+
+<div class="result" id="parResultado"></div>
+
+</section>
+
+
+
+<!-- SALÁRIO -->
+
+<section class="tool" id="salario">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Calculadora de Salário Líquido</h2>
+
+<p class="tool-description">
+Faça uma estimativa simples do salário após descontos.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Salário bruto</label>
+<input type="number" id="salBruto" placeholder="Ex.: 3000">
+</div>
+
+<div class="field">
+<label>Descontos (%)</label>
+<input type="number" id="salDesconto" placeholder="Ex.: 10">
+</div>
+
+</div>
+
+<button class="primary" onclick="calcSalario()">
+Calcular
+</button>
+
+<div class="result" id="salResultado"></div>
+
+<div class="notice">
+Esta é uma estimativa simplificada. Descontos reais podem variar conforme
+INSS, IRRF, benefícios e outras regras aplicáveis.
+</div>
+
+</section>
+
+
+
+<!-- ECONOMIA -->
+
+<section class="tool" id="economia">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Calculadora de Economia</h2>
+
+<p class="tool-description">
+Veja quanto você economiza e qual percentual representa essa economia.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Valor original</label>
+<input type="number" id="ecoOriginal" placeholder="Ex.: 500">
+</div>
+
+<div class="field">
+<label>Valor final</label>
+<input type="number" id="ecoFinal" placeholder="Ex.: 400">
+</div>
+
+</div>
+
+<button class="primary" onclick="calcEconomia()">
+Calcular
+</button>
+
+<div class="result" id="ecoResultado"></div>
+
+</section>
+
+
+
+<!-- META FINANCEIRA -->
+
+<section class="tool" id="meta">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Calculadora de Meta Financeira</h2>
+
+<p class="tool-description">
+Descubra quanto precisa guardar por mês para alcançar uma meta.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Meta desejada</label>
+<input type="number" id="metaValor" placeholder="Ex.: 5000">
+</div>
+
+<div class="field">
+<label>Quanto já possui</label>
+<input type="number" id="metaAtual" placeholder="Ex.: 1000">
+</div>
+
+<div class="field">
+<label>Meses disponíveis</label>
+<input type="number" id="metaMeses" placeholder="Ex.: 12">
+</div>
+
+</div>
+
+<button class="primary" onclick="calcMeta()">
+Calcular
+</button>
+
+<div class="result" id="metaResultado"></div>
+
+</section>
+
+
+
+<!-- CALORIAS -->
+
+<section class="tool" id="calorias">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Estimativa de Calorias</h2>
+
+<p class="tool-description">
+Faça uma estimativa básica do gasto energético diário.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Peso (kg)</label>
+<input type="number" id="calPeso" placeholder="Ex.: 70">
+</div>
+
+<div class="field">
+<label>Altura (cm)</label>
+<input type="number" id="calAltura" placeholder="Ex.: 175">
+</div>
+
+<div class="field">
+<label>Idade</label>
+<input type="number" id="calIdade" placeholder="Ex.: 20">
+</div>
+
+<div class="field">
+<label>Sexo</label>
+<select id="calSexo">
+<option value="m">Masculino</option>
+<option value="f">Feminino</option>
+</select>
+</div>
+
+<div class="field">
+<label>Nível de atividade</label>
+<select id="calAtividade">
+<option value="1.2">Pouco ativo</option>
+<option value="1.375">Levemente ativo</option>
+<option value="1.55">Moderadamente ativo</option>
+<option value="1.725">Muito ativo</option>
+<option value="1.9">Extremamente ativo</option>
+</select>
+</div>
+
+</div>
+
+<button class="primary" onclick="calcCalorias()">
+Calcular
+</button>
+
+<div class="result" id="calResultado"></div>
+
+<div class="notice">
+O resultado é apenas uma estimativa e não substitui orientação profissional.
+</div>
+
+</section>
+
+
+
+<!-- CRONÔMETRO -->
+
+<section class="tool" id="cronometro">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Cronômetro</h2>
+
+<p class="tool-description">
+Cronômetro simples para controlar o tempo.
+</p>
+
+<div style="
+text-align:center;
+font-size:42px;
+font-weight:bold;
+margin:25px 0;
+"
+id="cronometroDisplay">
+00:00:00
+</div>
+
+<div style="text-align:center;">
+
+<button class="primary" onclick="iniciarCronometro()">
+Iniciar
+</button>
+
+<button class="secondary" onclick="pausarCronometro()">
+Pausar
+</button>
+
+<button class="secondary" onclick="zerarCronometro()">
+Zerar
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- TEMPORIZADOR -->
+
+<section class="tool" id="timer">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Temporizador</h2>
+
+<p class="tool-description">
+Configure uma contagem regressiva.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Minutos</label>
+<input type="number" id="timerMin" value="5" min="0">
+</div>
+
+<div class="field">
+<label>Segundos</label>
+<input type="number" id="timerSeg" value="0" min="0" max="59">
+</div>
+
+</div>
+
+<div style="
+text-align:center;
+font-size:42px;
+font-weight:bold;
+margin:25px 0;
+"
+id="timerDisplay">
+05:00
+</div>
+
+<div style="text-align:center;">
+
+<button class="primary" onclick="iniciarTimer()">
+Iniciar
+</button>
+
+<button class="secondary" onclick="pausarTimer()">
+Pausar
+</button>
+
+<button class="secondary" onclick="zerarTimer()">
+Zerar
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- CONTADOR DE LINHAS -->
+
+<section class="tool" id="linhas">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Contador de Linhas</h2>
+
+<p class="tool-description">
+Conte quantas linhas existem no seu texto.
+</p>
+
+<div class="field">
+
+<textarea
+id="textoLinhas"
+rows="10"
+placeholder="Digite ou cole seu texto..."
+></textarea>
+
+</div>
+
+<button class="primary" onclick="contarLinhas()">
+Contar linhas
+</button>
+
+<div class="result" id="linhasResultado"></div>
+
+</section>
+
+
+
+<!-- LOREM IPSUM -->
+
+<section class="tool" id="lorem">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Gerador de Lorem Ipsum</h2>
+
+<p class="tool-description">
+Gere texto de preenchimento para seus projetos.
+</p>
+
+<div class="field">
+
+<label>Quantidade de palavras</label>
+
+<input
+type="number"
+id="loremQtd"
+value="50"
+min="1"
+max="500">
+
+</div>
+
+<button class="primary" onclick="gerarLorem()">
+Gerar texto
+</button>
+
+<div class="result" id="loremResultado"></div>
+
+</section>
+
+
+
+<!-- GERADOR DE QR CODE -->
+
+<section class="tool" id="qrcode">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2>Gerador de QR Code</h2>
+
+<p class="tool-description">
+Transforme um texto ou endereço em QR Code.
+</p>
+
+<div class="field">
+
+<label>Texto ou endereço</label>
+
+<input
+type="text"
+id="qrTexto"
+placeholder="https://exemplo.com">
+
+</div>
+
+<button class="primary" onclick="gerarQR()">
+Gerar QR Code
+</button>
+
+<div
+id="qrResultado"
+style="
+text-align:center;
+margin-top:25px;
+">
+</div>
+
+<div class="notice">
+O QR Code é gerado usando um serviço externo de geração de imagens.
+</div>
+
+</section>
+
+
+
+<script>
+
+/* JUROS COMPOSTOS */
+
+function calcJurosCompostos(){
+
+let capital=parseFloat(
+document.getElementById("jcCapital").value
+);
+
+let taxa=parseFloat(
+document.getElementById("jcTaxa").value
+);
+
+let tempo=parseFloat(
+document.getElementById("jcTempo").value
+);
+
+if(
+isNaN(capital) ||
+isNaN(taxa) ||
+isNaN(tempo)
+){
+
+mostrarResultado(
+"jcResultado",
+"Preencha todos os campos corretamente."
+);
+
+return;
+
+}
+
+let montante=
+capital*
+Math.pow(
+1+taxa/100,
+tempo
+);
+
+let juros=montante-capital;
+
+mostrarResultado(
+"jcResultado",
+"Juros: R$ "+
+formatar(juros)+
+"<br><br>"+
+"Montante final: R$ "+
+formatar(montante)
+);
+
+}
+
+
+
+/* PARCELAS */
+
+function calcParcelas(){
+
+let valor=parseFloat(
+document.getElementById("parValor").value
+);
+
+let qtd=parseInt(
+document.getElementById("parQtd").value
+);
+
+let taxa=parseFloat(
+document.getElementById("parTaxa").value
+);
+
+if(
+isNaN(valor) ||
+isNaN(qtd) ||
+isNaN(taxa) ||
+qtd<=0
+){
+
+mostrarResultado(
+"parResultado",
+"Digite valores válidos."
+);
+
+return;
+
+}
+
+let parcela;
+
+if(taxa===0){
+
+parcela=valor/qtd;
+
+}else{
+
+let i=taxa/100;
+
+parcela=
+valor*
+i*
+Math.pow(1+i,qtd)/
+(
+Math.pow(1+i,qtd)-1
+);
+
+}
+
+let total=parcela*qtd;
+
+mostrarResultado(
+"parResultado",
+"Parcela: R$ "+
+formatar(parcela)+
+"<br><br>"+
+"Total: R$ "+
+formatar(total)
+);
+
+}
+
+
+
+/* SALÁRIO */
+
+function calcSalario(){
+
+let bruto=parseFloat(
+document.getElementById("salBruto").value
+);
+
+let desconto=parseFloat(
+document.getElementById("salDesconto").value
+);
+
+if(
+isNaN(bruto) ||
+isNaN(desconto)
+){
+
+mostrarResultado(
+"salResultado",
+"Digite valores válidos."
+);
+
+return;
+
+}
+
+let valorDesconto=
+bruto*desconto/100;
+
+let liquido=
+bruto-valorDesconto;
+
+mostrarResultado(
+"salResultado",
+"Descontos: R$ "+
+formatar(valorDesconto)+
+"<br><br>"+
+"Salário líquido estimado: R$ "+
+formatar(liquido)
+);
+
+}
+
+
+
+/* ECONOMIA */
+
+function calcEconomia(){
+
+let original=parseFloat(
+document.getElementById("ecoOriginal").value
+);
+
+let final=parseFloat(
+document.getElementById("ecoFinal").value
+);
+
+if(
+isNaN(original) ||
+isNaN(final) ||
+original<=0
+){
+
+mostrarResultado(
+"ecoResultado",
+"Digite valores válidos."
+);
+
+return;
+
+}
+
+let economia=original-final;
+
+let percentual=
+economia/original*100;
+
+mostrarResultado(
+"ecoResultado",
+"Economia: R$ "+
+formatar(economia)+
+"<br><br>"+
+"Economia percentual: "+
+formatar(percentual)+
+"%"
+);
+
+}
+
+
+
+/* META */
+
+function calcMeta(){
+
+let meta=parseFloat(
+document.getElementById("metaValor").value
+);
+
+let atual=parseFloat(
+document.getElementById("metaAtual").value
+);
+
+let meses=parseInt(
+document.getElementById("metaMeses").value
+);
+
+if(
+isNaN(meta) ||
+isNaN(atual) ||
+isNaN(meses) ||
+meses<=0
+){
+
+mostrarResultado(
+"metaResultado",
+"Digite valores válidos."
+);
+
+return;
+
+}
+
+let restante=meta-atual;
+
+if(restante<=0){
+
+mostrarResultado(
+"metaResultado",
+"Você já alcançou sua meta!"
+);
+
+return;
+
+}
+
+let mensal=restante/meses;
+
+mostrarResultado(
+"metaResultado",
+"Você precisa guardar aproximadamente R$ "+
+formatar(mensal)+
+" por mês."
+);
+
+}
+
+
+
+/* CALORIAS */
+
+function calcCalorias(){
+
+let peso=parseFloat(
+document.getElementById("calPeso").value
+);
+
+let altura=parseFloat(
+document.getElementById("calAltura").value
+);
+
+let idade=parseInt(
+document.getElementById("calIdade").value
+);
+
+let sexo=document.getElementById(
+"calSexo"
+).value;
+
+let atividade=parseFloat(
+document.getElementById("calAtividade").value
+);
+
+if(
+isNaN(peso) ||
+isNaN(altura) ||
+isNaN(idade)
+){
+
+mostrarResultado(
+"calResultado",
+"Preencha os campos corretamente."
+);
+
+return;
+
+}
+
+let basal;
+
+if(sexo==="m"){
+
+basal=
+10*peso+
+6.25*altura-
+5*idade+
+5;
+
+}else{
+
+basal=
+10*peso+
+6.25*altura-
+5*idade-
+161;
+
+}
+
+let gasto=basal*atividade;
+
+mostrarResultado(
+"calResultado",
+"Gasto energético diário estimado: "+
+Math.round(gasto)+
+" kcal."
+);
+
+}
+
+
+
+/* CRONÔMETRO */
+
+let cronometroSegundos=0;
+let cronometroInterval=null;
+
+function atualizarCronometro(){
+
+let h=Math.floor(
+cronometroSegundos/3600
+);
+
+let m=Math.floor(
+(cronometroSegundos%3600)/60
+);
+
+let s=cronometroSegundos%60;
+
+document.getElementById(
+"cronometroDisplay"
+).textContent=
+String(h).padStart(2,"0")+":"+
+String(m).padStart(2,"0")+":"+
+String(s).padStart(2,"0");
+
+}
+
+function iniciarCronometro(){
+
+if(cronometroInterval)return;
+
+cronometroInterval=setInterval(
+function(){
+
+cronometroSegundos++;
+
+atualizarCronometro();
+
+},
+1000
+);
+
+}
+
+function pausarCronometro(){
+
+clearInterval(cronometroInterval);
+
+cronometroInterval=null;
+
+}
+
+function zerarCronometro(){
+
+pausarCronometro();
+
+cronometroSegundos=0;
+
+atualizarCronometro();
+
+}
+
+
+
+/* TEMPORIZADOR */
+
+let timerSegundos=0;
+let timerInterval=null;
+
+function atualizarTimer(){
+
+let m=Math.floor(
+timerSegundos/60
+);
+
+let s=timerSegundos%60;
+
+document.getElementById(
+"timerDisplay"
+).textContent=
+String(m).padStart(2,"0")+":"+
+String(s).padStart(2,"0");
+
+}
+
+function iniciarTimer(){
+
+if(timerInterval)return;
+
+if(timerSegundos<=0){
+
+let min=parseInt(
+document.getElementById("timerMin").value
+)||0;
+
+let seg=parseInt(
+document.getElementById("timerSeg").value
+)||0;
+
+timerSegundos=
+min*60+seg;
+
+}
+
+if(timerSegundos<=0)return;
+
+timerInterval=setInterval(
+function(){
+
+timerSegundos--;
+
+atualizarTimer();
+
+if(timerSegundos<=0){
+
+clearInterval(timerInterval);
+
+timerInterval=null;
+
+alert("Tempo encerrado!");
+
+}
+
+},
+1000
+);
+
+}
+
+function pausarTimer(){
+
+clearInterval(timerInterval);
+
+timerInterval=null;
+
+}
+
+function zerarTimer(){
+
+pausarTimer();
+
+timerSegundos=0;
+
+atualizarTimer();
+
+}
+
+
+
+/* LINHAS */
+
+function contarLinhas(){
+
+let texto=document.getElementById(
+"textoLinhas"
+).value;
+
+let linhas=texto?
+texto.split(/\r?\n/).length:
+0;
+
+mostrarResultado(
+"linhasResultado",
+"Quantidade de linhas: "+linhas
+);
+
+}
+
+
+
+/* LOREM */
+
+function gerarLorem(){
+
+let qtd=parseInt(
+document.getElementById("loremQtd").value
+);
+
+if(isNaN(qtd)||qtd<1)qtd=50;
+
+if(qtd>500)qtd=500;
+
+let palavras=[
+"lorem","ipsum","dolor","sit","amet",
+"consectetur","adipiscing","elit",
+"integer","vitae","justo","mauris",
+"aliquam","erat","volutpat","nunc",
+"facilisis","massa","nullam","tempor",
+"massa","vitae","semper","nibh"
+];
+
+let texto=[];
+
+for(let i=0;i<qtd;i++){
+
+texto.push(
+palavras[
+Math.floor(
+Math.random()*palavras.length
+)
+]
+);
+
+}
+
+let resultado=
+texto.join(" ");
+
+resultado=
+resultado.charAt(0).toUpperCase()+
+resultado.slice(1)+
+".";
+
+mostrarResultado(
+"loremResultado",
+resultado
+);
+
+}
+
+
+
+/* QR CODE */
+
+function gerarQR(){
+
+let texto=document.getElementById(
+"qrTexto"
+).value.trim();
+
+let area=document.getElementById(
+"qrResultado"
+);
+
+if(!texto){
+
+area.innerHTML=
+"<div class='notice'>Digite um texto ou endereço.</div>";
+
+return;
+
+}
+
+let url=
+"https://api.qrserver.com/v1/create-qr-code/?size=250x250&data="+
+encodeURIComponent(texto);
+
+area.innerHTML=
+"<img src='"+url+
+"' alt='QR Code gerado' "+
+"style='max-width:250px;width:100%;border-radius:10px;'>"+
+"<br><br>"+
+"<button class='secondary' onclick=\"window.open('"+
+url+
+"','_blank')\">Abrir QR Code</button>";
+
+}
+
+</script>
+<!-- =========================
+     PARTE 5/5
+     SISTEMA DO SITE + NAVEGAÇÃO
+========================= -->
+
+
+<!-- PÁGINA TODAS AS FERRAMENTAS -->
+
+<section class="page" id="todasFerramentas">
+
+<h2 class="section-title">
+Todas as ferramentas
+</h2>
+
+<p class="tool-description">
+Encontre rapidamente uma ferramenta para resolver o que você precisa.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+
+<label>Pesquisar ferramenta</label>
+
+<input
+type="search"
+id="filtroFerramentas"
+placeholder="Ex.: salário, imagem, dias..."
+oninput="filtrarTodasFerramentas()">
+
+</div>
+
+</div>
+
+<div class="cards" id="listaTodasFerramentas">
+
+</div>
+
+</section>
+
+
+
+<!-- SOBRE -->
+
+<section class="page" id="sobre">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2 class="section-title">
+Sobre o Resolve Aqui
+</h2>
+
+<div class="tool" style="display:block">
+
+<p>
+O <strong>Resolve Aqui</strong> foi criado para facilitar tarefas
+comuns do dia a dia através de ferramentas online simples,
+rápidas e gratuitas.
+</p>
+
+<br>
+
+<p>
+A ideia é que você encontre uma ferramenta, utilize em poucos
+segundos e obtenha o resultado sem precisar criar uma conta.
+</p>
+
+<br>
+
+<h3>Nosso objetivo</h3>
+
+<p>
+Criar ferramentas úteis, fáceis de entender e acessíveis em
+celulares, tablets e computadores.
+</p>
+
+<br>
+
+<h3>Privacidade</h3>
+
+<p>
+Sempre que possível, as ferramentas processam as informações
+diretamente no navegador do usuário.
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- CONTATO -->
+
+<section class="page" id="contato">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2 class="section-title">
+Contato
+</h2>
+
+<div class="tool" style="display:block">
+
+<p class="tool-description">
+Entre em contato com a equipe do Resolve Aqui.
+</p>
+
+<div class="field">
+
+<label>Nome</label>
+
+<input
+type="text"
+id="contatoNome"
+placeholder="Seu nome">
+
+</div>
+
+<div class="field">
+
+<label>E-mail</label>
+
+<input
+type="email"
+id="contatoEmail"
+placeholder="seuemail@exemplo.com">
+
+</div>
+
+<div class="field">
+
+<label>Mensagem</label>
+
+<textarea
+id="contatoMensagem"
+rows="7"
+placeholder="Digite sua mensagem..."></textarea>
+
+</div>
+
+<button class="primary" onclick="enviarContato()">
+Enviar mensagem
+</button>
+
+<div
+class="result"
+id="contatoResultado">
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- PRIVACIDADE -->
+
+<section class="page" id="privacidade">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2 class="section-title">
+Política de Privacidade
+</h2>
+
+<div class="tool" style="display:block">
+
+<h3>1. Informações</h3>
+
+<p>
+O Resolve Aqui busca coletar o mínimo possível de informações
+necessárias para oferecer suas funcionalidades.
+</p>
+
+<h3>2. Ferramentas</h3>
+
+<p>
+Muitas ferramentas funcionam diretamente no navegador e não
+precisam enviar os dados digitados pelo usuário para nossos
+servidores.
+</p>
+
+<h3>3. Cookies</h3>
+
+<p>
+Serviços de terceiros, como ferramentas de análise ou publicidade,
+podem utilizar cookies quando forem adicionados ao site.
+</p>
+
+<h3>4. Publicidade</h3>
+
+<p>
+O site poderá utilizar serviços de publicidade, incluindo o
+Google AdSense, no futuro.
+</p>
+
+<h3>5. Links externos</h3>
+
+<p>
+Algumas ferramentas podem utilizar serviços externos. Nesses casos,
+o usuário será informado quando necessário.
+</p>
+
+<h3>6. Alterações</h3>
+
+<p>
+Esta política poderá ser atualizada para refletir mudanças no site
+ou na legislação aplicável.
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- TERMOS -->
+
+<section class="page" id="termos">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2 class="section-title">
+Termos de Uso
+</h2>
+
+<div class="tool" style="display:block">
+
+<h3>Uso do site</h3>
+
+<p>
+O Resolve Aqui oferece ferramentas gratuitas para fins informativos
+e de praticidade.
+</p>
+
+<h3>Responsabilidade</h3>
+
+<p>
+Os resultados das ferramentas devem ser utilizados de acordo com
+a finalidade para a qual foram criados.
+</p>
+
+<p>
+Não garantimos que todos os resultados sejam adequados para
+decisões profissionais, financeiras, médicas ou jurídicas.
+</p>
+
+<h3>Disponibilidade</h3>
+
+<p>
+O site poderá receber atualizações, alterações ou períodos de
+indisponibilidade.
+</p>
+
+<h3>Uso indevido</h3>
+
+<p>
+Não é permitido utilizar o site para atividades ilegais ou para
+prejudicar terceiros.
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- COOKIES -->
+
+<section class="page" id="cookies">
+
+<button class="back" onclick="home()">← Voltar</button>
+
+<h2 class="section-title">
+Política de Cookies
+</h2>
+
+<div class="tool" style="display:block">
+
+<p>
+Cookies são pequenos arquivos armazenados no dispositivo do usuário
+que podem ajudar um site a lembrar determinadas informações.
+</p>
+
+<h3>Como podemos utilizar cookies?</h3>
+
+<p>
+O Resolve Aqui poderá utilizar cookies para funcionamento,
+preferências, estatísticas e publicidade.
+</p>
+
+<h3>Cookies de terceiros</h3>
+
+<p>
+Serviços externos, como plataformas de análise e publicidade,
+podem utilizar seus próprios cookies conforme suas políticas.
+</p>
+
+<h3>Controle</h3>
+
+<p>
+O usuário pode controlar ou bloquear cookies através das
+configurações do navegador.
+</p>
+
+</div>
+
+</section>
+
+
+
+<!-- PÁGINA 404 -->
+
+<section class="page" id="erro404">
+
+<div
+style="
+text-align:center;
+padding:70px 20px;
+">
+
+<div style="font-size:70px;">
+🔎
+</div>
+
+<h2
+style="
+font-size:35px;
+margin:10px 0;
+">
+
+Ops! Essa página não foi encontrada.
+
+</h2>
+
+<p
+style="
+color:#667085;
+margin-bottom:25px;
+">
+
+A página que você tentou acessar não existe ou foi removida.
+
+</p>
+
+<button
+class="primary"
+onclick="home()">
+
+Voltar para o início
+
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+</main>
+
+
+<footer>
+
+<div class="footer-inner">
+
+<div>
+
+<h3>Resolve Aqui</h3>
+
+<p>
+Ferramentas gratuitas para facilitar seu dia.
+</p>
+
+</div>
+
+
+<div>
+
+<h3>Navegação</h3>
+
+<button onclick="home()">
+Início
+</button>
+
+<button onclick="showAllTools()">
+Todas as ferramentas
+</button>
+
+<button onclick="showPage('sobre')">
+Sobre
+</button>
+
+<button onclick="showPage('contato')">
+Contato
+</button>
+
+</div>
+
+
+<div>
+
+<h3>Informações</h3>
+
+<button onclick="showPage('privacidade')">
+Política de Privacidade
+</button>
+
+<button onclick="showPage('termos')">
+Termos de Uso
+</button>
+
+<button onclick="showPage('cookies')">
+Cookies
+</button>
+
+</div>
+
+</div>
+
+
+<div class="footer-bottom">
+
+© 2026 Resolve Aqui. Todos os direitos reservados.
+
+</div>
+
+</footer>
+
+
+
+<script>
+
+/* =========================
+   BANCO DE FERRAMENTAS
+========================= */
+
+const ferramentas = [
+
+{
+id:"porcentagem",
+nome:"Calculadora de Porcentagem",
+descricao:"Calcule porcentagens rapidamente.",
+categoria:"calculadoras",
+busca:"porcentagem percentual calculadora"
+},
+
+{
+id:"juros",
+nome:"Calculadora de Juros Simples",
+descricao:"Calcule juros simples e valor final.",
+categoria:"financas",
+busca:"juros simples dinheiro"
+},
+
+{
+id:"jurosCompostos",
+nome:"Calculadora de Juros Compostos",
+descricao:"Calcule o crescimento usando juros compostos.",
+categoria:"financas",
+busca:"juros compostos investimento"
+},
+
+{
+id:"parcelas",
+nome:"Calculadora de Parcelas",
+descricao:"Calcule o valor aproximado de parcelas.",
+categoria:"financas",
+busca:"parcelamento parcelas compra"
+},
+
+{
+id:"desconto",
+nome:"Calculadora de Desconto",
+descricao:"Calcule descontos e preços finais.",
+categoria:"calculadoras",
+busca:"desconto promoção preço"
+},
+
+{
+id:"aumento",
+nome:"Calculadora de Aumento",
+descricao:"Calcule aumentos percentuais.",
+categoria:"calculadoras",
+busca:"aumento reajuste percentual"
+},
+
+{
+id:"regra3",
+nome:"Calculadora de Regra de Três",
+descricao:"Resolva proporções rapidamente.",
+categoria:"calculadoras",
+busca:"regra de três proporção"
+},
+
+{
+id:"salario",
+nome:"Calculadora de Salário Líquido",
+descricao:"Estime o salário após descontos.",
+categoria:"financas",
+busca:"salário liquido pagamento desconto"
+},
+
+{
+id:"imc",
+nome:"Calculadora de IMC",
+descricao:"Calcule seu índice de massa corporal.",
+categoria:"calculadoras",
+busca:"imc peso altura corpo"
+},
+
+{
+id:"calorias",
+nome:"Calculadora de Calorias",
+descricao:"Estime o gasto energético diário.",
+categoria:"calculadoras",
+busca:"calorias metabolismo energia"
+},
+
+{
+id:"idade",
+nome:"Calculadora de Idade",
+descricao:"Descubra sua idade.",
+categoria:"datas",
+busca:"idade nascimento aniversário"
+},
+
+{
+id:"dias",
+nome:"Dias Entre Datas",
+descricao:"Calcule a diferença entre datas.",
+categoria:"datas",
+busca:"dias datas diferença período"
+},
+
+{
+id:"contadorDias",
+nome:"Contador de Dias",
+descricao:"Descubra quantos dias faltam para uma data.",
+categoria:"datas",
+busca:"dias faltam contador data"
+},
+
+{
+id:"peso",
+nome:"Conversor de Peso",
+descricao:"Converta kg, g, lb e toneladas.",
+categoria:"conversores",
+busca:"peso quilo kg grama libra"
+},
+
+{
+id:"comprimento",
+nome:"Conversor de Comprimento",
+descricao:"Converta metros, quilômetros e outras unidades.",
+categoria:"conversores",
+busca:"comprimento metro km cm distância"
+},
+
+{
+id:"temperatura",
+nome:"Conversor de Temperatura",
+descricao:"Converta Celsius, Fahrenheit e Kelvin.",
+categoria:"conversores",
+busca:"temperatura celsius fahrenheit kelvin"
+},
+
+{
+id:"volume",
+nome:"Conversor de Volume",
+descricao:"Converta litros e outras unidades.",
+categoria:"conversores",
+busca:"volume litro ml galão"
+},
+
+{
+id:"area",
+nome:"Conversor de Área",
+descricao:"Converta diferentes unidades de área.",
+categoria:"conversores",
+busca:"área metros quadrados hectare"
+},
+
+{
+id:"velocidade",
+nome:"Conversor de Velocidade",
+descricao:"Converta km/h, m/s e mph.",
+categoria:"conversores",
+busca:"velocidade kmh mph metros"
+},
+
+{
+id:"armazenamento",
+nome:"Conversor de Armazenamento",
+descricao:"Converta bytes, KB, MB, GB e TB.",
+categoria:"tecnologia",
+busca:"armazenamento bytes kb mb gb tb"
+},
+
+{
+id:"palavras",
+nome:"Contador de Palavras",
+descricao:"Conte palavras, caracteres e linhas.",
+categoria:"texto",
+busca:"palavras texto contador"
+},
+
+{
+id:"caracteres",
+nome:"Contador de Caracteres",
+descricao:"Conte caracteres de um texto.",
+categoria:"texto",
+busca:"caracteres texto"
+},
+
+{
+id:"linhas",
+nome:"Contador de Linhas",
+descricao:"Conte as linhas do seu texto.",
+categoria:"texto",
+busca:"linhas texto"
+},
+
+{
+id:"maiusculas",
+nome:"Maiúsculas e Minúsculas",
+descricao:"Transforme seu texto.",
+categoria:"texto",
+busca:"maiúscula minúscula texto"
+},
+
+{
+id:"espacos",
+nome:"Removedor de Espaços Extras",
+descricao:"Limpe espaços duplicados.",
+categoria:"texto",
+busca:"espaço limpar texto"
+},
+
+{
+id:"senha",
+nome:"Gerador de Senhas",
+descricao:"Gere senhas aleatórias.",
+categoria:"tecnologia",
+busca:"senha password segurança"
+},
+
+{
+id:"qrcode",
+nome:"Gerador de QR Code",
+descricao:"Crie QR Codes a partir de textos e links.",
+categoria:"tecnologia",
+busca:"qr code código link"
+},
+
+{
+id:"cronometro",
+nome:"Cronômetro",
+descricao:"Controle o tempo.",
+categoria:"datas",
+busca:"cronômetro tempo"
+},
+
+{
+id:"timer",
+nome:"Temporizador",
+descricao:"Faça uma contagem regressiva.",
+categoria:"datas",
+busca:"timer temporizador contagem"
+},
+
+{
+id:"economia",
+nome:"Calculadora de Economia",
+descricao:"Calcule quanto você economiza.",
+categoria:"financas",
+busca:"economia economizar dinheiro"
+},
+
+{
+id:"meta",
+nome:"Calculadora de Meta Financeira",
+descricao:"Descubra quanto guardar por mês.",
+categoria:"financas",
+busca:"meta financeira guardar dinheiro"
+},
+
+{
+id:"lorem",
+nome:"Gerador de Lorem Ipsum",
+descricao:"Gere texto de preenchimento.",
+categoria:"texto",
+busca:"lorem ipsum texto"
+}
+
+];
+
+
+
+/* =========================
+   ESCONDER TUDO
+========================= */
+
+function esconderTudo(){
+
+document
+.querySelectorAll(".tool")
+.forEach(
+function(el){
+
+el.classList.remove("active");
+
+}
+);
+
+document
+.querySelectorAll(".page")
+.forEach(
+function(el){
+
+el.classList.remove("active");
+
+}
+);
+
+document
+.getElementById("homeContent")
+.classList.add("hidden");
+
+document
+.getElementById("homeHero")
+.classList.add("hidden");
+
+}
+
+
+
+/* =========================
+   ABRIR FERRAMENTA
+========================= */
+
+function openTool(id){
+
+esconderTudo();
+
+let ferramenta=
+document.getElementById(id);
+
+if(!ferramenta){
+
+document
+.getElementById("erro404")
+.classList.add("active");
+
+return;
+
+}
+
+ferramenta.classList.add("active");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+history.replaceState(
+null,
+"",
+"#"+id
+);
+
+}
+
+
+
+/* =========================
+   VOLTAR AO INÍCIO
+========================= */
+
+function home(){
+
+document
+.querySelectorAll(".tool")
+.forEach(
+function(el){
+
+el.classList.remove("active");
+
+}
+);
+
+document
+.querySelectorAll(".page")
+.forEach(
+function(el){
+
+el.classList.remove("active");
+
+}
+);
+
+document
+.getElementById("homeContent")
+.classList.remove("hidden");
+
+document
+.getElementById("homeHero")
+.classList.remove("hidden");
+
+history.replaceState(
+null,
+"",
+window.location.pathname
+);
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+
+/* =========================
+   PÁGINAS
+========================= */
+
+function showPage(id){
+
+esconderTudo();
+
+let page=
+document.getElementById(id);
+
+if(!page){
+
+document
+.getElementById("erro404")
+.classList.add("active");
+
+return;
+
+}
+
+page.classList.add("active");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+
+/* =========================
+   TODAS AS FERRAMENTAS
+========================= */
+
+function showAllTools(){
+
+esconderTudo();
+
+document
+.getElementById("todasFerramentas")
+.classList.add("active");
+
+renderTodasFerramentas();
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+
+/* =========================
+   RENDERIZAR CARDS
+========================= */
+
+function renderTodasFerramentas(){
+
+let container=
+document.getElementById(
+"listaTodasFerramentas"
+);
+
+container.innerHTML="";
+
+ferramentas.forEach(
+function(f){
+
+let card=
+document.createElement("div");
+
+card.className="card";
+
+card.dataset.search=
+(
+f.nome+
+" "+
+f.descricao+
+" "+
+f.busca
+).toLowerCase();
+
+card.onclick=function(){
+
+openTool(f.id);
+
+};
+
+card.innerHTML=
+`
+<div class="card-icon">🛠️</div>
+
+<h3>${f.nome}</h3>
+
+<p>${f.descricao}</p>
+
+<br>
+
+<button class="primary">
+Usar agora
+</button>
+`;
+
+container.appendChild(card);
+
+}
+);
+
+}
+
+
+
+/* =========================
+   FILTRO
+========================= */
+
+function filtrarTodasFerramentas(){
+
+let termo=
+document
+.getElementById(
+"filtroFerramentas"
+)
+.value
+.toLowerCase()
+.trim();
+
+document
+.querySelectorAll(
+"#listaTodasFerramentas .card"
+)
+.forEach(
+function(card){
+
+let texto=
+card.dataset.search;
+
+card.style.display=
+texto.includes(termo)
+?
+"block":
+"none";
+
+}
+);
+
+}
+
+
+
+/* =========================
+   CATEGORIAS
+========================= */
+
+function filterCategory(categoria){
+
+esconderTudo();
+
+document
+.getElementById("homeHero")
+.classList.remove("hidden");
+
+document
+.getElementById("homeContent")
+.classList.remove("hidden");
+
+document
+.querySelectorAll(
+"#toolCards .card"
+)
+.forEach(
+function(card){
+
+if(
+card.dataset.category===categoria
+){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+}
+);
+
+window.scrollTo({
+top:document
+.getElementById("toolCards")
+.offsetTop-100,
+behavior:"smooth"
+});
+
+}
+
+
+
+/* =========================
+   PESQUISA
+========================= */
+
+const searchInput=
+document.getElementById("search");
+
+const searchResults=
+document.getElementById("searchResults");
+
+
+searchInput.addEventListener(
+"input",
+function(){
+
+let termo=
+this.value
+.toLowerCase()
+.trim();
+
+searchResults.innerHTML="";
+
+if(!termo){
+
+searchResults.style.display="none";
+
+return;
+
+}
+
+let encontrados=
+ferramentas.filter(
+function(f){
+
+let texto=
+(
+f.nome+
+" "+
+f.descricao+
+" "+
+f.busca+
+" "+
+f.categoria
+).toLowerCase();
+
+let palavras=
+termo.split(/\s+/);
+
+return palavras.every(
+function(palavra){
+
+return texto.includes(palavra);
+
+}
+);
+
+}
+);
+
+if(encontrados.length===0){
+
+searchResults.innerHTML=
+`
+<div class="search-item">
+Nenhuma ferramenta encontrada.
+</div>
+`;
+
+}else{
+
+encontrados
+.slice(0,8)
+.forEach(
+function(f){
+
+let item=
+document.createElement("div");
+
+item.className=
+"search-item";
+
+item.innerHTML=
+"<strong>"+
+f.nome+
+"</strong><br>"+
+"<small>"+
+f.descricao+
+"</small>";
+
+item.onclick=function(){
+
+searchResults.style.display="none";
+
+searchInput.value="";
+
+openTool(f.id);
+
+};
+
+searchResults.appendChild(item);
+
+}
+);
+
+}
+
+searchResults.style.display="block";
+
+}
+);
+
+
+
+/* =========================
+   FECHAR PESQUISA
+========================= */
+
+document.addEventListener(
+"click",
+function(event){
+
+if(
+!event.target.closest(".search-box")
+){
+
+searchResults.style.display=
+"none";
+
+}
+
+});
+
+
+
+/* =========================
+   CONTATO
+========================= */
+
+function enviarContato(){
+
+let nome=
+document.getElementById(
+"contatoNome"
+).value.trim();
+
+let email=
+document.getElementById(
+"contatoEmail"
+).value.trim();
+
+let mensagem=
+document.getElementById(
+"contatoMensagem"
+).value.trim();
+
+if(!nome || !email || !mensagem){
+
+mostrarResultado(
+"contatoResultado",
+"Preencha todos os campos."
+);
+
+return;
+
+}
+
+let assunto=
+encodeURIComponent(
+"Contato - Resolve Aqui"
+);
+
+let corpo=
+encodeURIComponent(
+"Nome: "+nome+
+"\nE-mail: "+email+
+"\n\nMensagem:\n"+
+mensagem
+);
+
+window.location.href=
+"mailto:contato@resolveaqui.com?subject="+
+assunto+
+"&body="+
+corpo;
+
+}
+
+
+
+/* =========================
+   COMPARTILHAR
+========================= */
+
+function compartilhar(){
+
+let dados={
+title:document.title,
+text:"Confira esta ferramenta do Resolve Aqui.",
+url:window.location.href
+};
+
+if(
+navigator.share
+){
+
+navigator.share(dados);
+
+}else{
+
+navigator.clipboard
+.writeText(
+window.location.href
+);
+
+alert("Link copiado!");
+
+}
+
+}
+
+
+
+/* =========================
+   CONTROLE DE HASH
+========================= */
+
+function abrirPeloHash(){
+
+let hash=
+window.location.hash
+.replace("#","");
+
+if(!hash)return;
+
+if(
+document.getElementById(hash)
+){
+
+openTool(hash);
+
+}
+
+}
+
+window.addEventListener(
+"load",
+function(){
+
+renderTodasFerramentas();
+
+abrirPeloHash();
+
+}
+);
+
+</script>
+
+
+
+<!-- BOTÃO FLUTUANTE DE COMPARTILHAMENTO -->
+
+<button
+onclick="compartilhar()"
+aria-label="Compartilhar página"
+style="
+position:fixed;
+right:18px;
+bottom:18px;
+width:52px;
+height:52px;
+border:0;
+border-radius:50%;
+background:#2563eb;
+color:white;
+font-size:21px;
+box-shadow:0 5px 18px rgba(0,0,0,.2);
+z-index:90;
+">
+
+↗
+
+</button>
+
+
+
+</body>
+
+</html>
